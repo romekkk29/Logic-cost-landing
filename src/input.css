@@ -16,26 +16,26 @@ layer(base);
   --container-padding: 16px;
 
   /* Colors */
-  --color-black: #212b36;
-  --color-dark-700: #090e34b3;
-  --color-dark: #111928;
-  --color-dark-2: #1f2a37;
-  --color-dark-3: #374151;
-  --color-dark-4: #4b5563;
-  --color-dark-5: #6b7280;
-  --color-dark-6: #9ca3af;
-  --color-dark-7: #d1d5db;
-  --color-dark-8: #e5e7eb;
-  --color-primary: #37304c;
-  --color-blue-dark: #9C27B0;
-  --color-secondary: #9C27B0;
-  --color-body-color: #637381;
-  --color-body-secondary: #8899a8;
+  --color-black: #0f172a;
+  --color-dark-700: #0f172ab3;
+  --color-dark: #0f172a;
+  --color-dark-2: #1e293b;
+  --color-dark-3: #334155;
+  --color-dark-4: #475569;
+  --color-dark-5: #64748b;
+  --color-dark-6: #94a3b8;
+  --color-dark-7: #cbd5e1;
+  --color-dark-8: #e2e8f0;
+  --color-primary: #2563eb;
+  --color-blue-dark: #1d4ed8;
+  --color-secondary: #10b981;
+  --color-body-color: #64748b;
+  --color-body-secondary: #94a3b8;
   --color-warning: #fbbf24;
-  --color-stroke: #dfe4ea;
-  --color-gray-1: #f9fafb;
-  --color-gray-2: #f3f4f6;
-  --color-gray-7: #ced4da;
+  --color-stroke: #e2e8f0;
+  --color-gray-1: #f8fafc;
+  --color-gray-2: #f1f5f9;
+  --color-gray-7: #cbd5e1;
 
   /* Box Shadows */
   --shadow-input: 0px 7px 20px rgba(0, 0, 0, 0.03);
@@ -94,6 +94,28 @@ layer(base);
 
 .sticky .signUpBtn {
   @apply text-white bg-primary hover:bg-blue-dark hover:text-white;
+}
+
+.logo-icon-dark {
+  display: none;
+}
+.logo-wordmark {
+  @apply text-white;
+}
+.logo-wordmark .logo-app {
+  @apply text-sky-300;
+}
+.sticky .logo-icon-white {
+  display: none;
+}
+.sticky .logo-icon-dark {
+  display: block;
+}
+.sticky .logo-wordmark {
+  @apply text-dark dark:text-white;
+}
+.sticky .logo-wordmark .logo-app {
+  @apply text-primary;
 }
 
 .sticky #themeSwitcher ~ span {

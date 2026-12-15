@@ -7,6 +7,7 @@
       "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --color-sky-300: oklch(0.828 0.111 230.318);
     --color-gray-200: oklch(0.928 0.006 264.531);
     --color-white: #fff;
     --spacing: 0.25rem;
@@ -31,6 +32,8 @@
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
     --font-weight-extrabold: 800;
+    --font-weight-black: 900;
+    --tracking-tight: -0.025em;
     --leading-tight: 1.25;
     --leading-snug: 1.375;
     --leading-relaxed: 1.625;
@@ -53,16 +56,16 @@
     --default-mono-font-variation-settings: var(
       --font-mono--font-variation-settings
     );
-    --color-dark: #111928;
-    --color-dark-2: #1f2a37;
-    --color-dark-3: #374151;
-    --color-dark-6: #9ca3af;
-    --color-primary: #37304c;
-    --color-blue-dark: #9C27B0;
-    --color-secondary: #9C27B0;
-    --color-body-color: #637381;
-    --color-gray-1: #f9fafb;
-    --color-gray-2: #f3f4f6;
+    --color-dark: #0f172a;
+    --color-dark-2: #1e293b;
+    --color-dark-3: #334155;
+    --color-dark-6: #94a3b8;
+    --color-primary: #2563eb;
+    --color-blue-dark: #1d4ed8;
+    --color-secondary: #10b981;
+    --color-body-color: #64748b;
+    --color-gray-1: #f8fafc;
+    --color-gray-2: #f1f5f9;
   }
 }
 @layer base {
@@ -335,9 +338,6 @@
   .my-\[6px\] {
     margin-block: 6px;
   }
-  .mt-1 {
-    margin-top: calc(var(--spacing) * 1);
-  }
   .mt-16 {
     margin-top: calc(var(--spacing) * 16);
   }
@@ -547,6 +547,9 @@
   }
   .justify-end {
     justify-content: flex-end;
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
   }
   .gap-4 {
     gap: calc(var(--spacing) * 4);
@@ -773,6 +776,10 @@
     --tw-leading: var(--leading-tight);
     line-height: var(--leading-tight);
   }
+  .font-black {
+    --tw-font-weight: var(--font-weight-black);
+    font-weight: var(--font-weight-black);
+  }
   .font-bold {
     --tw-font-weight: var(--font-weight-bold);
     font-weight: var(--font-weight-bold);
@@ -797,6 +804,10 @@
     --tw-tracking: calc(2px * -1);
     letter-spacing: calc(2px * -1);
   }
+  .tracking-tight {
+    --tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
+  }
   .text-body-color {
     color: var(--color-body-color);
   }
@@ -805,6 +816,9 @@
   }
   .text-primary {
     color: var(--color-primary);
+  }
+  .text-sky-300 {
+    color: var(--color-sky-300);
   }
   .text-white {
     color: var(--color-white);
@@ -1211,11 +1225,6 @@
       width: calc(1/3 * 100%);
     }
   }
-  .lg\:w-1\/4 {
-    @media (width >= 960px) {
-      width: calc(1/4 * 100%);
-    }
-  }
   .lg\:w-5\/12 {
     @media (width >= 960px) {
       width: calc(5/12 * 100%);
@@ -1390,6 +1399,11 @@
   .xl\:h-\[500px\] {
     @media (width >= 1140px) {
       height: 500px;
+    }
+  }
+  .xl\:w-1\/5 {
+    @media (width >= 1140px) {
+      width: calc(1/5 * 100%);
     }
   }
   .xl\:w-4\/12 {
@@ -1591,6 +1605,30 @@
       color: var(--color-white);
     }
   }
+}
+.logo-icon-dark {
+  display: none;
+}
+.logo-wordmark {
+  color: var(--color-white);
+}
+.logo-wordmark .logo-app {
+  color: var(--color-sky-300);
+}
+.sticky .logo-icon-white {
+  display: none;
+}
+.sticky .logo-icon-dark {
+  display: block;
+}
+.sticky .logo-wordmark {
+  color: var(--color-dark);
+  &:where(.dark, .dark *) {
+    color: var(--color-white);
+  }
+}
+.sticky .logo-wordmark .logo-app {
+  color: var(--color-primary);
 }
 .sticky #themeSwitcher ~ span {
   color: var(--color-dark);
